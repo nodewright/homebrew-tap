@@ -11,7 +11,7 @@ tag="${1}"
 candidate="$(realpath -- "${2}")"
 tooling="$(realpath -- "${3}")"
 tap_root="$(git rev-parse --show-toplevel)"
-repository='EpicBlackWolfZ/homebrew-tap'
+repository='nodewright/homebrew-tap'
 branch="chore/microfat-${tag}"
 if [[ ! "${tag}" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ || "${PWD}" != "${tap_root}" ]]; then
     echo 'an exact stable tag and the tap repository root are required' >&2
@@ -93,7 +93,7 @@ Qualification evidence: ${evidence}
 
 Approve the generated PR workflows, review their results, and merge manually.
 
-Refs EpicBlackWolfZ/microfat#205.
+Refs nodewright/microfat#205.
 EOF
 gh pr create --repo "${repository}" --base main --head "${branch}" \
     --title "chore(microfat): update cask to ${tag}" --body-file "${body}"

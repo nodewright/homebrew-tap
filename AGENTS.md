@@ -6,7 +6,7 @@ updates directly to main or automatically merge pull requests.
 Microfat uses authenticated immutable Linux release archives. Do not rewrite or
 strip its executables, change its hashes by hand, add unsigned download paths, or
 invoke its installer from the cask. Its generator and qualification harness live
-in EpicBlackWolfZ/microfat at the reviewed commit in microfat-tools.ref.
+in nodewright/microfat at the reviewed commit in microfat-tools.ref.
 
 Run pinned Task v3.54.0. `task check` requires ShellCheck v0.11.0 and tests the
 update script. `task qualify` requires the pinned upstream tooling checkout at
