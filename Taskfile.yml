@@ -4,7 +4,15 @@ tasks:
   check:
     desc: Check pinned tools and Bash update policy
     cmds:
-      - "shellcheck --version | grep -F 'version: 0.11.0'"
+      - |-
+        env_file="microfat-tools/.config/tool-versions.env"
+        test -f "$env_file" || { echo "missing $env_file (checkout nodewright/microfat at microfat-tools.ref)" >&2; exit 1; }
+        . "$env_file"
+        : "${SHELLCHECK_LINUX_AMD64:?missing SHELLCHECK_LINUX_AMD64 in $env_file}"
+        expected="${SHELLCHECK_LINUX_AMD64%@*}"
+        expected="${expected#v}"
+        test -n "$expected" || { echo "invalid SHELLCHECK_LINUX_AMD64 in $env_file: $SHELLCHECK_LINUX_AMD64" >&2; exit 1; }
+        shellcheck --version | grep -Fx "version: ${expected}" || { echo "expected ShellCheck version: ${expected}" >&2; shellcheck --version >&2 || true; exit 1; }
       - shellcheck scripts/*.sh
       - bash scripts/propose-microfat-test.sh
   qualify:

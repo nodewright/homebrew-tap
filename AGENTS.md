@@ -8,10 +8,12 @@ strip its executables, change its hashes by hand, add unsigned download paths, o
 invoke its installer from the cask. Its generator and qualification harness live
 in nodewright/microfat at the reviewed commit in microfat-tools.ref.
 
-Run pinned Task v3.54.0. `task check` requires ShellCheck v0.11.0 and tests the
-update script. `task qualify` requires the pinned upstream tooling checkout at
-microfat-tools and the Go version in its go.mod. It uses a disposable Homebrew
-prefix. CI reads Go from the same go.mod and tool versions from the upstream
+Run the Task version pinned in `microfat-tools/.config/tool-versions.env`.
+`task check` requires the pinned `microfat-tools/.config/tool-versions.env`
+checkout and its pinned ShellCheck version, and tests the update script.
+`task qualify` requires the pinned upstream tooling checkout at microfat-tools
+and the Go version in its go.mod. It uses a disposable Homebrew prefix. CI reads
+Go from the same go.mod and tool versions from the upstream
 .config/tool-versions.env.
 
 All Bash scripts use `#!/usr/bin/env bash`, `set -euo pipefail`, and
