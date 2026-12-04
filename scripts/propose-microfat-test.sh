@@ -18,7 +18,7 @@ case "${1}" in
         if [[ "${TEST_SCENARIO}" == wrong-remote ]]; then
             echo 'https://github.com/other/repository'
         else
-            echo 'https://github.com/EpicBlackWolfZ/homebrew-tap.git'
+            echo 'https://github.com/nodewright/homebrew-tap.git'
         fi ;;
     status) if [[ "${TEST_SCENARIO}" == dirty ]]; then echo ' M README.md'; fi ;;
     cat-file) exit 1 ;;
@@ -61,7 +61,7 @@ case "${2}" in
     list)
         if [[ "${TEST_SCENARIO}" == existing ]]; then echo OPEN; fi
         if [[ "${TEST_SCENARIO}" == closed ]]; then echo CLOSED; fi ;;
-    view|create) echo 'https://github.com/EpicBlackWolfZ/homebrew-tap/pull/1' ;;
+    view|create) echo 'https://github.com/nodewright/homebrew-tap/pull/1' ;;
     *) exit 1 ;;
 esac
 GH

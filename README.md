@@ -1,25 +1,25 @@
 # Official Homebrew tap
 
-Homebrew packages maintained by EpicBlackWolfZ. This repository can host multiple
+Homebrew packages maintained by nodewright. This repository can host multiple
 casks; each package uses its own release and qualification contract.
 
 ## Packages
 
 | Package | Platforms | Availability |
 | --- | --- | --- |
-| [microfat v0.4.1](https://github.com/EpicBlackWolfZ/microfat/releases/tag/v0.4.1) | Linux amd64 and arm64 | Available; authenticated recipe and native public installation accepted |
+| [microfat v0.4.1](https://github.com/nodewright/microfat/releases/tag/v0.4.1) | Linux amd64 and arm64 | Available; authenticated recipe and native public installation accepted |
 
 Install, upgrade, reinstall or remove microfat with:
 
 ```bash
-brew install --cask EpicBlackWolfZ/tap/microfat
+brew install --cask nodewright/tap/microfat
 brew upgrade --cask microfat
 brew reinstall --cask microfat
 brew uninstall --cask microfat
 ```
 
 The cask supports Linux amd64 and arm64. Native macOS remains
-[future work](https://github.com/EpicBlackWolfZ/microfat/issues/17); no Homebrew core submission
+[future work](https://github.com/nodewright/microfat/issues/17); no Homebrew core submission
 is included. Use a current Homebrew with Linux cask
 support; qualification follows `HOMEBREW_SOURCE` in the reviewed upstream
 tooling's `.config/tool-versions.env`.
@@ -205,7 +205,7 @@ manually rather than force-pushing over them.
 
 ## Development
 
-Check out `EpicBlackWolfZ/microfat` at the exact commit in `microfat-tools.ref`
+Check out `nodewright/microfat` at the exact commit in `microfat-tools.ref`
 into `microfat-tools/`. Install the Go version from that checkout's `go.mod`
 and the Task and ShellCheck versions from `.config/tool-versions.env`. CI reads
 the same pins from the reviewed checkout. Then run:
