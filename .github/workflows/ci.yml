@@ -13,7 +13,7 @@ concurrency:
 jobs:
   check:
     name: Scripts and update policy
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -31,7 +31,7 @@ jobs:
           ref: ${{ steps.pin.outputs.ref }}
           path: microfat-tools
           persist-credentials: false
-      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version-file: microfat-tools/go.mod
           cache-dependency-path: microfat-tools/go.sum
@@ -76,7 +76,7 @@ jobs:
     name: Tap CI Complete
     if: always()
     needs: [check, qualify]
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 5
     steps:
       - name: Require every prerequisite
