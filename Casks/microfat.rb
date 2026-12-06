@@ -2,14 +2,14 @@
 cask "microfat" do
   arch arm: "arm64", intel: "amd64"
 
-  version "0.4.1"
-  sha256 arm64_linux:  "d00752e0612d3bde8e714d94bcfd9bfa88dddd63b70ec44467653d591a95a367",
-         x86_64_linux: "d79a2b8ddded73a1280a241655d1f42269351799d43d968daa4e01a107b456f1"
+  version "0.5.0"
+  sha256 arm64_linux:  "6df0267aadb2ec07dd50c8a5d3747aefeb12acc314b51ae8dab818c94b0bc344",
+         x86_64_linux: "719aba2df5ec6ebd191fc25ce94449978b1d6e637ebd7e3bc2ec1eb505670630"
 
-  url "https://github.com/EpicBlackWolfZ/microfat/releases/download/v#{version}/microfat_#{version}_linux_#{arch}.tar.gz"
+  url "https://github.com/nodewright/microfat/releases/download/v#{version}/microfat_#{version}_linux_#{arch}.tar.gz"
   name "microfat"
   desc "Microarchitecture-specialized Go executables"
-  homepage "https://github.com/EpicBlackWolfZ/microfat"
+  homepage "https://github.com/nodewright/microfat"
 
   depends_on arch: [:x86_64, :arm64]
   depends_on :linux
