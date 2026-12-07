@@ -19,11 +19,11 @@ tasks:
     desc: Qualify microfat in a disposable native Homebrew prefix
     cmds:
       - mkdir -p .work
-      - task --dir microfat-tools homebrew-check
       - |-
         candidate=""
         if [ -f Casks/microfat.rb ]; then candidate="$PWD/Casks/microfat.rb"; fi
         output={{.OUTPUT | default ".work/qualification" | shellQuote}}
         case "$output" in /*) ;; *) output="$PWD/$output" ;; esac
+        task --dir microfat-tools homebrew-check CASK="$candidate"
         task --dir microfat-tools qualify-homebrew \
           OUTPUT="$output" CASK="$candidate"

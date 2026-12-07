@@ -29,6 +29,7 @@ if [[ -n "${status}" ]]; then
 fi
 mkdir -p .work
 recheck="$(mktemp -d "${PWD}/.work/recheck.XXXXXX")"
+trap 'rm -rf -- "${recheck}"' EXIT
 latest="$(cd -- "${tooling}" && go run ./internal/cmd/homebrew-release discover)"
 if [[ "${latest}" != "${tag}" ]]; then
     echo 'candidate is no longer the latest eligible stable release' >&2
@@ -68,9 +69,16 @@ else
         commit --quiet -m "chore(microfat): update cask to ${tag}"
     git push origin "HEAD:refs/heads/${branch}"
 fi
-pr_state="$(gh pr list --repo "${repository}" --head "${branch}" --state all --json state --jq '.[0].state // ""')"
+pr_info="$(gh pr list --repo "${repository}" --head "${branch}" --state all \
+    --json state,url,isCrossRepository \
+    --jq '[.[] | select(.isCrossRepository == false)] | .[0] // empty | "\(.state)\t\(.url)"')"
+pr_state=''
+pr_url=''
+if [[ -n "${pr_info}" ]]; then
+    IFS=$'\t' read -r pr_state pr_url <<< "${pr_info}"
+fi
 if [[ "${pr_state}" == OPEN ]]; then
-    gh pr view "${branch}" --repo "${repository}" --json url --jq .url
+    printf '%s\n' "${pr_url}"
     exit 0
 fi
 if [[ -n "${pr_state}" ]]; then

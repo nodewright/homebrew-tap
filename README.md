@@ -7,7 +7,7 @@ casks; each package uses its own release and qualification contract.
 
 | Package | Platforms | Availability |
 | --- | --- | --- |
-| [microfat v0.4.1](https://github.com/nodewright/microfat/releases/tag/v0.4.1) | Linux amd64 and arm64 | Available; authenticated recipe and native public installation accepted |
+| [microfat v0.5.0](https://github.com/nodewright/microfat/releases/tag/v0.5.0) | Linux amd64 and arm64 | Available; authenticated recipe and native public installation accepted |
 
 Install, upgrade, reinstall or remove microfat with:
 
@@ -33,6 +33,31 @@ microfat caches, or installations managed by another installer.
 Public installation acceptance checks same-version upgrades. Cross-version upgrades and
 checksum-failure recovery use controlled fixtures; those fixtures do not prove an upgrade between
 two published microfat versions.
+
+## v0.5.0 acceptance evidence
+
+[v0.5.0](https://github.com/nodewright/microfat/releases/tag/v0.5.0), source
+`605aad16389d4ffd1d836ad80594b7d1c48b5830`, was published as immutable release `470682664`
+on 2026-12-06 at 00:16:02 UTC. The authenticated recipe has SHA-256
+`de6338be91447911b8d868c09af361e3f264e9bf39dd28f7fbd9c53e504205e7`.
+
+[Recipe PR #19](https://github.com/nodewright/homebrew-tap/pull/19) pinned `microfat-tools.ref`
+to `605aad16389d4ffd1d836ad80594b7d1c48b5830` and generated `Casks/microfat.rb` from the signed
+immutable release. Its exact head `06cc106c93585888c493f210b2a5f66cfeb67aba` passed all four
+[Tap CI checks](https://github.com/nodewright/homebrew-tap/actions/runs/47587337181) and merged
+as `4de13e28a66d0bd3e17abbd074831ce69c039b65`;
+[Tap main CI 47587770235](https://github.com/nodewright/homebrew-tap/actions/runs/47587770235)
+passed all four checks at that merged commit.
+
+[Official combined public acceptance 47587850989, attempt 1](https://github.com/nodewright/microfat/actions/runs/47587850989/attempts/1)
+passed all four native installer/Homebrew jobs at qualification and product source
+`605aad16389d4ffd1d836ad80594b7d1c48b5830`, using the reviewed recipe merge above.
+Both official remote tap installations passed install, reinstall, same-version upgrade and
+conservative uninstall. All three installed product hashes matched authenticated release bytes.
+Full/minimal Rust launchers executed packed payloads in both memfd and cache modes.
+The [upstream acceptance record](https://github.com/nodewright/microfat/blob/main/docs/releases/v0.5.0.md#release-acceptance)
+retains the separate product, benchmark, signed-candidate and public installation evidence.
+Documentation in immutable product archives remains frozen.
 
 ## v0.4.1 acceptance evidence
 

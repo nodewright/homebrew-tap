@@ -23,7 +23,7 @@ case "${1}" in
     status) if [[ "${TEST_SCENARIO}" == dirty ]]; then echo ' M README.md'; fi ;;
     cat-file) exit 1 ;;
     ls-remote)
-        case "${TEST_SCENARIO}" in existing|conflict|closed|unrelated) echo 'abc refs/heads/chore/microfat-v0.3.0' ;; esac ;;
+        case "${TEST_SCENARIO}" in existing|conflict|closed|unrelated|fork-and-existing) echo 'abc refs/heads/chore/microfat-v0.3.0' ;; esac ;;
     show)
         if [[ "${TEST_SCENARIO}" == conflict ]]; then echo 'human edit'; else cat "${TEST_CANDIDATE}/microfat.rb"; fi ;;
     diff)
@@ -56,18 +56,49 @@ cat > "${fixture}/bin/gh" <<'GH'
 #!/usr/bin/env bash
 set -euo pipefail
 IFS=$'\n\t'
-printf '%s\n' "gh ${*}" >> "${TEST_LOG}"
+printf 'gh %s %s\n' "${1}" "${2}" >> "${TEST_LOG}"
 case "${2}" in
     list)
-        if [[ "${TEST_SCENARIO}" == existing ]]; then echo OPEN; fi
-        if [[ "${TEST_SCENARIO}" == closed ]]; then echo CLOSED; fi ;;
-    view|create) echo 'https://github.com/nodewright/homebrew-tap/pull/1' ;;
+        jq_expr=''
+        json_fields=''
+        args=("$@")
+        i=0
+        while [[ "${i}" -lt "${#args[@]}" ]]; do
+            if [[ "${args[${i}]}" == '--jq' ]]; then
+                jq_expr="${args[$((i + 1))]}"
+            elif [[ "${args[${i}]}" == '--json' ]]; then
+                json_fields="${args[$((i + 1))]}"
+            fi
+            i=$((i + 1))
+        done
+        if [[ "${json_fields}" != *isCrossRepository* ]]; then
+            echo 'missing isCrossRepository in gh pr list --json' >&2
+            exit 1
+        fi
+        payload='[]'
+        case "${TEST_SCENARIO}" in
+            existing)
+                payload='[{"state":"OPEN","url":"https://github.com/nodewright/homebrew-tap/pull/42","isCrossRepository":false}]' ;;
+            closed)
+                payload='[{"state":"CLOSED","url":"https://github.com/nodewright/homebrew-tap/pull/41","isCrossRepository":false}]' ;;
+            fork-open)
+                payload='[{"state":"OPEN","url":"https://github.com/attacker/homebrew-tap/pull/99","isCrossRepository":true}]' ;;
+            fork-closed)
+                payload='[{"state":"CLOSED","url":"https://github.com/attacker/homebrew-tap/pull/98","isCrossRepository":true}]' ;;
+            fork-and-existing)
+                payload='[{"state":"CLOSED","url":"https://github.com/attacker/homebrew-tap/pull/98","isCrossRepository":true},{"state":"OPEN","url":"https://github.com/nodewright/homebrew-tap/pull/42","isCrossRepository":false}]' ;;
+        esac
+        jq -r "${jq_expr}" <<< "${payload}" ;;
+    create) echo 'https://github.com/nodewright/homebrew-tap/pull/1' ;;
+    view)
+        echo 'unexpected unscoped gh pr view invocation' >&2
+        exit 1 ;;
     *) exit 1 ;;
 esac
 GH
 chmod +x "${fixture}/bin/"*
 export PATH="${fixture}/bin:${PATH}"
-for scenario in fresh current existing stale authentication tampered wrong-remote dirty conflict closed unrelated; do
+for scenario in fresh current existing stale authentication tampered wrong-remote dirty conflict closed unrelated fork-open fork-closed fork-and-existing; do
     export TEST_SCENARIO="${scenario}"
     export TEST_ROOT="${fixture}/${scenario}"
     export TEST_CANDIDATE="${TEST_ROOT}/candidate"
@@ -77,7 +108,7 @@ for scenario in fresh current existing stale authentication tampered wrong-remot
     echo 'unrelated cask' > "${TEST_ROOT}/Casks/unrelated.rb"
     : > "${TEST_LOG}"
     expected=1
-    case "${scenario}" in fresh|current|existing) expected=0 ;; esac
+    case "${scenario}" in fresh|current|existing|fork-open|fork-closed|fork-and-existing) expected=0 ;; esac
     actual=0
     (cd "${TEST_ROOT}" && bash "${script}" v0.3.0 "${TEST_CANDIDATE}" "${TEST_ROOT}/tooling") \
         > "${TEST_ROOT}/output.log" 2>&1 || actual="${?}"
@@ -88,9 +119,36 @@ for scenario in fresh current existing stale authentication tampered wrong-remot
     fi
     unrelated="$(cat "${TEST_ROOT}/Casks/unrelated.rb")"
     [[ "${unrelated}" == 'unrelated cask' ]]
-    if [[ "${scenario}" != fresh ]] && grep -q '^git push' "${TEST_LOG}"; then
-        echo "unexpected push for ${scenario}" >&2
-        exit 1
+    if [[ -d "${TEST_ROOT}/.work" ]]; then
+        shopt -s nullglob
+        leftovers=("${TEST_ROOT}/.work"/recheck.*)
+        shopt -u nullglob
+        if [[ "${#leftovers[@]}" -ne 0 ]]; then
+            echo "leaked recheck directory for ${scenario}: ${leftovers[*]}" >&2
+            exit 1
+        fi
     fi
+    case "${scenario}" in
+        fresh|fork-open|fork-closed)
+            if ! grep -q '^gh pr create$' "${TEST_LOG}"; then
+                echo "expected gh pr create for ${scenario}" >&2
+                exit 1
+            fi ;;
+        existing|fork-and-existing)
+            output_url="$(cat "${TEST_ROOT}/output.log")"
+            if [[ "${output_url}" != 'https://github.com/nodewright/homebrew-tap/pull/42' ]]; then
+                echo "unexpected PR URL output for ${scenario}: ${output_url}" >&2
+                exit 1
+            fi
+            if grep -q '^git push' "${TEST_LOG}"; then
+                echo "unexpected push for ${scenario}" >&2
+                exit 1
+            fi ;;
+        *)
+            if grep -q '^git push' "${TEST_LOG}"; then
+                echo "unexpected push for ${scenario}" >&2
+                exit 1
+            fi ;;
+    esac
 done
 echo 'Microfat publication policy fixtures passed.'
