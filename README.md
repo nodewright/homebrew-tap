@@ -232,8 +232,9 @@ manually rather than force-pushing over them.
 
 Check out `nodewright/microfat` at the exact commit in `microfat-tools.ref`
 into `microfat-tools/`. Install the Go version from that checkout's `go.mod`
-and the Task and ShellCheck versions from `.config/tool-versions.env`. CI reads
-the same pins from the reviewed checkout. Then run:
+and the Task, ShellCheck, and `RUST_VERSION` (with the host
+`*-unknown-linux-musl` target) versions from `.config/tool-versions.env`. CI
+reads the same pins from the reviewed checkout. Then run:
 
 ```bash
 task check
