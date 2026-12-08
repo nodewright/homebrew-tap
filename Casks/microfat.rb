@@ -2,9 +2,9 @@
 cask "microfat" do
   arch arm: "arm64", intel: "amd64"
 
-  version "0.5.0"
-  sha256 arm64_linux:  "6df0267aadb2ec07dd50c8a5d3747aefeb12acc314b51ae8dab818c94b0bc344",
-         x86_64_linux: "719aba2df5ec6ebd191fc25ce94449978b1d6e637ebd7e3bc2ec1eb505670630"
+  version "0.5.1"
+  sha256 arm64_linux:  "d9ae2194426cd1e5baca45202634d735b7053379a39d6bc6504f290b5b4f0327",
+         x86_64_linux: "6e169ec9dff49ef414ab7e57869b194f450338ca5dedc037ba91b9ad263485fd"
 
   url "https://github.com/nodewright/microfat/releases/download/v#{version}/microfat_#{version}_linux_#{arch}.tar.gz"
   name "microfat"
