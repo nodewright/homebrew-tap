@@ -7,7 +7,7 @@ casks; each package uses its own release and qualification contract.
 
 | Package | Platforms | Availability |
 | --- | --- | --- |
-| [microfat v0.5.0](https://github.com/nodewright/microfat/releases/tag/v0.5.0) | Linux amd64 and arm64 | Available; authenticated recipe and native public installation accepted |
+| [microfat v0.6.0](https://github.com/nodewright/microfat/releases/tag/v0.6.0) | Linux amd64 and arm64 | Available; authenticated recipe and native public installation accepted |
 
 Install, upgrade, reinstall or remove microfat with:
 
@@ -33,6 +33,63 @@ microfat caches, or installations managed by another installer.
 Public installation acceptance checks same-version upgrades. Cross-version upgrades and
 checksum-failure recovery use controlled fixtures; those fixtures do not prove an upgrade between
 two published microfat versions.
+
+## v0.6.0 acceptance evidence
+
+[v0.6.0](https://github.com/nodewright/microfat/releases/tag/v0.6.0), source
+`f371b8381c4a05da78b6e171d4c730174c59cf19`, was published as immutable release `490955760`
+on 2026-12-21 at 11:36:36 UTC. The authenticated recipe has SHA-256
+`e725509685b84c1a299a46d6acd302d4a12a57f2526923bd3a7f27cc71920386`.
+
+[Tooling pin PR #25](https://github.com/nodewright/homebrew-tap/pull/25) pinned
+`microfat-tools.ref` to `f371b8381c4a05da78b6e171d4c730174c59cf19` (head `9ad270e`,
+[Tap CI 50792968591](https://github.com/nodewright/homebrew-tap/actions/runs/50792968591)) and
+merged as `d515c6b194e224877cdb8693987f5be5455c187b`
+([Tap main CI 50800408858](https://github.com/nodewright/homebrew-tap/actions/runs/50800408858)).
+[Recipe PR #26](https://github.com/nodewright/homebrew-tap/pull/26) generated `Casks/microfat.rb`
+from the signed immutable release; its exact head `29c1aa77a127c7d1c4ef3cafdf4156ea6d34c614`
+passed all four
+[Tap CI checks](https://github.com/nodewright/homebrew-tap/actions/runs/50800665884) and merged
+as `daf9683d169065935585408fe0cc6c62d6e9b58f`;
+[Tap main CI 50801944187](https://github.com/nodewright/homebrew-tap/actions/runs/50801944187)
+passed all four checks at that merged commit.
+
+[Official combined public acceptance 50802629176, attempt 1](https://github.com/nodewright/microfat/actions/runs/50802629176/attempts/1)
+passed all four native installer/Homebrew jobs at qualification and product source
+`f371b8381c4a05da78b6e171d4c730174c59cf19`, using the reviewed recipe merge above, Go `1.27.5`,
+and Homebrew `v7.0.21` commit `013bf00d550d9645bbbb3bc62071157d5069ec9f`. Both official remote
+tap installations passed install, reinstall, same-version upgrade and conservative uninstall.
+All three installed product hashes matched authenticated release bytes. Full/minimal Rust
+launchers executed packed payloads in both memfd and cache modes. The
+[upstream acceptance record](https://github.com/nodewright/microfat/blob/main/docs/releases/v0.6.0.md#release-acceptance)
+retains the separate product, benchmark, signed-candidate and public installation evidence.
+Documentation in immutable product archives remains frozen.
+
+## v0.5.1 acceptance evidence
+
+[v0.5.1](https://github.com/nodewright/microfat/releases/tag/v0.5.1), source
+`bf7d5e153c063b84f7df7e696912efccaf4302d7`, was published as immutable release `473301319`
+on 2026-12-08 at 08:05:48 UTC. The authenticated recipe has SHA-256
+`f91f461d0e496a256017f760cc3f459922dd10715381ce5d1e247afcfd8e4f1d`.
+
+[Recipe PR #24](https://github.com/nodewright/homebrew-tap/pull/24) pinned `microfat-tools.ref`
+to `bf7d5e153c063b84f7df7e696912efccaf4302d7` and generated `Casks/microfat.rb` from the signed
+immutable release. Its exact head `9d9b5a882c4b285face5306d235a28cfe6a514e9` passed all four
+[Tap CI checks](https://github.com/nodewright/homebrew-tap/actions/runs/48016764491) and merged
+as `60d09e073910af715d5ffa59578f54d984012c9f`;
+[Tap main CI 48044167542](https://github.com/nodewright/homebrew-tap/actions/runs/48044167542)
+passed all four checks at that merged commit.
+
+[Official combined public acceptance 48044401885, attempt 1](https://github.com/nodewright/microfat/actions/runs/48044401885/attempts/1)
+passed all four native installer/Homebrew jobs at qualification and product source
+`bf7d5e153c063b84f7df7e696912efccaf4302d7`, using the reviewed recipe merge above, Go `1.27.4`,
+and Homebrew `v7.0.20` commit `80d61bb6f2b3fcd63005e14c4bd5752ca7a81cf1`. Both official remote
+tap installations passed install, reinstall, same-version upgrade and conservative uninstall.
+All three installed product hashes matched authenticated release bytes. Full/minimal Rust
+launchers executed packed payloads in both memfd and cache modes. The
+[upstream acceptance record](https://github.com/nodewright/microfat/blob/main/docs/releases/v0.5.1.md#release-acceptance)
+retains the separate product, benchmark, signed-candidate and public installation evidence.
+Documentation in immutable product archives remains frozen.
 
 ## v0.5.0 acceptance evidence
 
